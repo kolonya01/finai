@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+
+  --color-primary: #0d59f2;
+  --color-background-light: #ffffff;
+  --color-background-dark: #101622;
+
+  --shadow-neo: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-sm: 2px 2px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-lg: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-blue: 6px 6px 0px 0px #0d59f2;
+
+  --border-width-3: 3px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background-light);
+    color: #0f172a;
+    /* text-slate-900 */
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    background-color: var(--color-background-dark);
+    color: #f8fafc;
+    /* text-slate-50 */
+  }
+}
+
+@layer components {
+  .neo-border {
+    border: 3px solid black;
+  }
+
+  .dark .neo-border {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .neo-border-thick {
+    border: 4px solid black;
+  }
+
+  .dark .neo-border-thick {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .neo-shadow {
+    box-shadow: var(--shadow-neo);
+  }
+
+  .dark .neo-shadow {
+    box-shadow: 4px 4px 0px 0px rgba(255, 255, 255, 0.1);
+  }
+
+  .neo-shadow-sm {
+    box-shadow: var(--shadow-neo-sm);
+  }
+
+  .dark .neo-shadow-sm {
+    box-shadow: 2px 2px 0px 0px rgba(255, 255, 255, 0.1);
+  }
+
+  .neo-shadow-lg {
+    box-shadow: var(--shadow-neo-lg);
+  }
+
+  .dark .neo-shadow-lg {
+    box-shadow: 8px 8px 0px 0px rgba(255, 255, 255, 0.1);
+  }
+
+  .neo-button {
+    transition: all 150ms ease-in-out;
+  }
+
+  .neo-button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  .neo-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+}
